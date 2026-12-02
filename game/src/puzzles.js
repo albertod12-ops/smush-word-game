@@ -1,7 +1,7 @@
 // SMUSH SPLICER — puzzle bank: one original portmanteau per round.
 // Each entry: w = target portmanteau, a = head source word, b = tail source word,
 // d = decoy source word (thematically close, never welds into the answer),
-// clue = the definition the player reads. 45 entries; a game plays 10.
+// clue = the definition the player reads. 47 entries; a game plays 10.
 export const PUZZLES = [
   { w: "BRUNCH", a: "BREAKFAST", b: "LUNCH", d: "DINNER", clue: "A late-morning meal, half breakfast, half lunch" },
   { w: "SMOG", a: "SMOKE", b: "FOG", d: "RAIN", clue: "City haze: smoke married to fog" },
@@ -29,12 +29,12 @@ export const PUZZLES = [
   { w: "BREATHALYZER", a: "BREATH", b: "ANALYZER", d: "SCANNER", clue: "It tests your breath for alcohol" },
   { w: "WIDGET", a: "WINDOW", b: "GADGET", d: "TOOL", clue: "A small tool living on your screen" },
   { w: "SPAMBOT", a: "SPAM", b: "ROBOT", d: "VIRUS", clue: "A robot that floods you with junk mail" },
-  { w: "FIRMWARE", a: "FIRM", b: "WARE", d: "CHIP", clue: "Software baked into a device" },
+  { w: "FIRMWARE", a: "FIRM", b: "SOFTWARE", d: "CHIP", clue: "Software baked into a device" },
   { w: "GINORMOUS", a: "GIGANTIC", b: "ENORMOUS", d: "HUGE", clue: "Bigger than big" },
   { w: "CRAPTACULAR", a: "CRAP", b: "SPECTACULAR", d: "AWFUL", clue: "So bad it is spectacular" },
   { w: "BIONIC", a: "BIOLOGY", b: "ELECTRONIC", d: "CYBER", clue: "Flesh powered by circuits" },
   { w: "CAMCORDER", a: "CAMERA", b: "RECORDER", d: "LENS", clue: "A camera that records video" },
-  { w: "FRAPPUCCINO", a: "FRAPPE", b: "CAPPUCCINO", d: "LATTE", clue: "Iced coffee crowned with foam" },
+  { w: "DANCEATHON", a: "DANCE", b: "MARATHON", d: "GALA", clue: "A marathon of dancing for charity" },
   { w: "MOCKTAIL", a: "MOCK", b: "COCKTAIL", d: "LEMONADE", clue: "A cocktail with zero alcohol" },
   { w: "JORTS", a: "JEANS", b: "SHORTS", d: "PANTS", clue: "Denim shorts, cut from jeans" },
   { w: "JEGGINGS", a: "JEANS", b: "LEGGINGS", d: "TIGHTS", clue: "Jeans that stretch like leggings" },

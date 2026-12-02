@@ -55,6 +55,7 @@ function startRound(state, rng) {
 export function selectWord(state, index) {
   const r = state.round;
   if (state.phase !== "play" || r.solved || r.failed) return;
+  state.feedback = null;
   if (r.headIndex === index) {
     r.headIndex = null;
     if (r.tailIndex !== null) { r.headIndex = r.tailIndex; r.tailIndex = null; }
@@ -74,6 +75,7 @@ export function selectWord(state, index) {
 export function moveCut(state, side, delta) {
   const r = state.round;
   if (state.phase !== "play" || r.solved || r.failed) return;
+  state.feedback = null;
   if (side === "head" && r.headIndex !== null) {
     const len = r.words[r.headIndex].length;
     r.headCut = Math.max(0, Math.min(len, r.headCut + delta));
@@ -87,6 +89,7 @@ export function moveCut(state, side, delta) {
 export function setCut(state, side, pos) {
   const r = state.round;
   if (state.phase !== "play" || r.solved || r.failed) return;
+  state.feedback = null;
   if (side === "head" && r.headIndex !== null) {
     r.headCut = Math.max(0, Math.min(r.words[r.headIndex].length, pos));
   }
@@ -140,11 +143,12 @@ export function submitWeld(state) {
     r.failed = true;
     state.lives -= 1;
     state.streak = 0;
-    state.feedback = buildFailFeedback(target, headWord, tailWord);
+    // Name the puzzle's own sources, not the player's last (possibly wrong) pick.
+    state.feedback = buildFailFeedback(target, r.puzzle.a, r.puzzle.b);
     state.phase = "roundEnd";
     return state.feedback;
   }
-  state.feedback = buildGuessFeedback(candidate, headWord, tailWord, target, r.attemptsLeft);
+  state.feedback = buildGuessFeedback(candidate, headWord, r.headCut, tailWord, r.tailCut, target, r.attemptsLeft);
   return state.feedback;
 }
 

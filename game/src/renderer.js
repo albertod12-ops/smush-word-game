@@ -49,7 +49,7 @@ export function createRenderer(doc) {
     if (role !== "none" && r.focus === role) head.appendChild(el("span", "focus-mark", "◀ CUT HERE"));
     card.appendChild(head);
 
-    const letters = el("div", "letters");
+    const letters = el("div", `letters${word.length >= 11 ? " tiles-xs" : word.length >= 9 ? " tiles-sm" : ""}`);
     for (let i = 0; i < word.length; i++) {
       // A clickable gap before every letter: cut position i.
       const gap = el("button", "gap", "");
@@ -120,6 +120,11 @@ export function createRenderer(doc) {
     }
     box.dataset.kind = fb.kind;
     box.appendChild(el("div", "fb-title", fb.title));
+    if (fb.pills && fb.pills.length > 0) {
+      const pills = el("div", "fb-pills");
+      for (const pill of fb.pills) pills.appendChild(el("span", "pill", pill));
+      box.appendChild(pills);
+    }
     for (const line of fb.lines) box.appendChild(el("p", "fb-line", line));
   }
 
