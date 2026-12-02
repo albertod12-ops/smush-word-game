@@ -67,6 +67,7 @@ body {
 .preview-empty { font-size: 22px; color: #a39c88; font-weight: 700; }
 .preview-letter.good { color: #0f766e; }
 .preview-letter.bad { color: #c84b31; }
+.preview-letter.warn { color: #b45309; }
 #weld-btn, #next-btn, #start-btn, #again-btn {
   font-family: inherit; font-size: 20px; font-weight: 900; letter-spacing: 1px;
   color: #fffdf6; background: #c84b31; border: 3px solid #18181b; border-bottom-width: 6px;

@@ -96,9 +96,19 @@ export function createRenderer(doc) {
       prev.appendChild(el("span", "preview-empty", "pick two words, slide the cuts"));
     } else {
       const fb = state.feedback;
-      const green = fb && (fb.kind === "weld" || fb.kind === "pair") ? fb.prefixLen : cand.length;
+      // Colour by segment, using the same headOk/tailOk the diagnosis uses —
+      // never positional against the target, or the preview contradicts the
+      // pills (TANINI: tail INI is a true suffix, so it is not "wrong").
+      // Both halves right but the length off: the whole weld goes amber.
+      const headLen = r.headCut;
+      let cls;
+      if (fb && (fb.kind === "weld" || fb.kind === "pair")) {
+        cls = (i) => fb.headOk && fb.tailOk ? "warn" : (i < headLen ? (fb.headOk ? "good" : "bad") : (fb.tailOk ? "good" : "bad"));
+      } else {
+        cls = () => "good";
+      }
       for (let i = 0; i < cand.length; i++) {
-        prev.appendChild(el("span", `preview-letter${i < green ? " good" : " bad"}`, cand[i]));
+        prev.appendChild(el("span", `preview-letter ${cls(i)}`, cand[i]));
       }
     }
     $("#weld-btn").disabled = r.headIndex === null || r.tailIndex === null || state.phase !== "play";

@@ -17,6 +17,8 @@ export function buildGuessFeedback(candidate, headWord, headCut, tailWord, tailC
       ],
       pills: ["PAIR ✗", "SWAP A WORD", `${attemptsLeft} CUT${attemptsLeft === 1 ? "" : "S"} LEFT`],
       prefixLen: 0,
+      headOk: false,
+      tailOk: false,
       attemptsLeft,
     };
   }
@@ -39,6 +41,8 @@ export function buildGuessFeedback(candidate, headWord, headCut, tailWord, tailC
     lines,
     pills: [`HEAD ${headOk ? "✓" : "✗"}`, `TAIL ${tailOk ? "✓" : "✗"}`, lenPill, `${attemptsLeft} CUT${attemptsLeft === 1 ? "" : "S"} LEFT`],
     prefixLen: p,
+    headOk,
+    tailOk,
     attemptsLeft,
   };
 }
