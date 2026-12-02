@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMUSH SPLICER — Cut &amp; Weld Portmanteau Word Game</title>
+<link rel="stylesheet" href="./styles/theme.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">SMUSH <span>SPLICER</span></div>
+    <div class="hud-item"><label>SCORE</label><strong id="hud-score">0</strong></div>
+    <div class="hud-item"><label>&nbsp;</label><strong id="hud-streak" class="streak"></strong></div>
+    <div class="hud-item"><label>LIVES</label><strong id="hud-lives">♥♥♥</strong></div>
+    <div class="hud-item"><label>&nbsp;</label><strong id="hud-round">ROUND 1/10</strong></div>
+  </header>
+  <div id="content">
+    <main id="board">
+      <section id="clue"><div id="clue-round"></div><h1 id="clue-text"></h1></section>
+      <section id="words" aria-label="Source words"></section>
+      <section id="preview">
+        <div id="preview-word" aria-live="polite"></div>
+        <button id="weld-btn" type="button">WELD [Enter]</button>
+        <div id="attempt-dots" aria-label="Cuts left"></div>
+      </section>
+      <section id="feedback" data-kind="none" aria-live="polite"></section>
+      <button id="next-btn" type="button" hidden>NEXT ROUND [Enter]</button>
+    </main>
+    <aside id="rail">
+      <section class="rail-box">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li>Read the clue. Pick <b>two</b> of the three words.</li>
+          <li>Slide each <b>cut blade</b> to keep the head of one, the tail of the other.</li>
+          <li><b>WELD</b> them into the portmanteau the clue describes. 3 cuts per round.</li>
+        </ol>
+        <p class="rail-note">Slice two source words and weld the seam — an original portmanteau word-splicing puzzle. 10 seeded rounds · 3 lives · diagnostic feedback every cut · keyboard &amp; mouse · 100% offline.</p>
+      </section>
+      <section class="rail-box">
+        <h2>CONTROLS</h2>
+        <p class="keys"><span class="keycap">1–3</span> pick word &nbsp;<span class="keycap">Tab</span> switch cut<br>
+        <span class="keycap">←</span><span class="keycap">→</span> slide blade &nbsp;<span class="keycap">Enter</span> weld<br>
+        <span class="keycap">H</span> rules &nbsp;<span class="keycap">R</span> restart &nbsp;<span class="keycap">M</span> mute</p>
+      </section>
+      <section class="rail-box">
+        <h2>WELDED SO FAR</h2>
+        <ul id="solved-list"></ul>
+      </section>
+    </aside>
+  </div>
+</div>
+<div id="howto-modal" role="dialog" aria-label="How to play">
+  <div class="modal-card">
+    <h1>SMUSH SPLICER</h1>
+    <p class="tagline">Slice two source words and weld the seam — an original portmanteau word-splicing puzzle.</p>
+    <ol class="steps">
+      <li><b>1 · Read the clue.</b> It describes one made-up word — a portmanteau, two real words smashed into one.</li>
+      <li><b>2 · Pick two words.</b> Click two of the three cards (or press 1–3). The first is the <b>head</b>, the second the <b>tail</b>.</li>
+      <li><b>3 · Slide the blades.</b> Cut each word where it should split — <b>←</b> <b>→</b> move the blade, <b>Tab</b> switches word, or click a gap.</li>
+      <li><b>4 · WELD.</b> Press <b>Enter</b>. A wrong weld tells you exactly what missed — head, tail or length — so the next cut is a deduction, not a guess.</li>
+    </ol>
+    <p class="modal-meta">10 seeded rounds · 3 lives · 3 cuts per round · streak bonus +20 · first-cut solve +150</p>
+    <button id="start-btn" type="button">START PLAYING [Enter]</button>
+    <button id="howto-close" type="button" class="ghost">Close [H]</button>
+  </div>
+</div>
+<div id="end-screen" hidden>
+  <div class="end-card">
+    <div class="end-label" id="end-label">GAME OVER</div>
+    <div id="end-score">0</div>
+    <div id="end-rank">WORD ROOKIE</div>
+    <div id="end-stats"></div>
+    <table><thead><tr><th>WELDED WORD</th><th>FROM</th><th>POINTS</th></tr></thead><tbody id="end-words"></tbody></table>
+    <button id="again-btn" type="button">PLAY AGAIN [R]</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

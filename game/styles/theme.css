@@ -1,0 +1,120 @@
+/* SMUSH SPLICER — editorial letterpress theme: warm paper, black ink,
+   coral blade, teal weld. System fonts only; nothing loads over the network. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #f6f1e7; color: #18181b;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+}
+#app { width: 1280px; height: 800px; margin: 0 auto; display: flex; flex-direction: column; }
+#hud {
+  display: flex; align-items: center; gap: 28px;
+  padding: 12px 24px; border-bottom: 3px solid #18181b; background: #f6f1e7;
+}
+.brand { font-family: Georgia, "Iowan Old Style", serif; font-weight: 900; font-size: 30px; letter-spacing: 1px; }
+.brand span { color: #c84b31; }
+.hud-item { margin-left: auto; text-align: right; }
+.hud-item:first-of-type { margin-left: auto; }
+.hud-item + .hud-item { margin-left: 0; }
+.hud-item label { display: block; font-size: 11px; letter-spacing: 2px; color: #6b6b66; }
+.hud-item strong { font-size: 24px; font-family: Georgia, serif; }
+.hud-item .streak { color: #c84b31; font-size: 20px; }
+#hud-lives { color: #c84b31; letter-spacing: 2px; }
+#content { flex: 1; display: flex; min-height: 0; }
+#board { flex: 1; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px; }
+#clue-round { font-size: 13px; letter-spacing: 2px; color: #0f766e; font-weight: 700; }
+#clue-text { font-family: Georgia, serif; font-size: 27px; margin: 4px 0 0; line-height: 1.25; }
+#words { display: flex; gap: 16px; }
+.word-card {
+  flex: 1; border: 3px solid #d8d0bf; background: #fffdf6; border-radius: 10px;
+  padding: 12px 14px 10px; cursor: pointer; transition: border-color .12s;
+}
+.word-card.role-head { border-color: #c84b31; box-shadow: 0 0 0 2px #c84b3133; }
+.word-card.role-tail { border-color: #0f766e; box-shadow: 0 0 0 2px #0f766e33; }
+.card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.keycap {
+  display: inline-block; min-width: 24px; text-align: center; padding: 2px 6px;
+  border: 2px solid #18181b; border-bottom-width: 4px; border-radius: 6px;
+  background: #fff; font-weight: 800; font-size: 14px;
+}
+.card-tag { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #6b6b66; }
+.role-head .card-tag { color: #c84b31; }
+.role-tail .card-tag { color: #0f766e; }
+.focus-mark { margin-left: auto; font-size: 12px; font-weight: 800; color: #c84b31; }
+.letters { display: flex; align-items: center; justify-content: center; }
+.tile {
+  font-family: Georgia, serif; font-weight: 900; font-size: 40px; line-height: 1;
+  padding: 6px 2px; color: #18181b;
+}
+.tile.dropped { color: #c9c2ae; text-decoration: line-through; }
+.gap {
+  width: 10px; align-self: stretch; border: none; background: transparent;
+  cursor: pointer; padding: 0; border-radius: 3px;
+}
+.gap:hover { background: #f59e0b55; }
+.gap.blade { background: #c84b31; width: 6px; box-shadow: 0 0 0 2px #c84b31; }
+.card-foot { margin-top: 10px; font-size: 14px; color: #6b6b66; min-height: 20px; }
+.role-head .card-foot, .role-tail .card-foot { color: #18181b; font-weight: 700; }
+#preview {
+  display: flex; align-items: center; gap: 18px;
+  border: 3px solid #18181b; border-radius: 10px; background: #fffdf6; padding: 12px 18px;
+}
+#preview-word { flex: 1; font-family: Georgia, serif; font-weight: 900; font-size: 52px; letter-spacing: 1px; min-height: 62px; }
+.preview-empty { font-size: 22px; color: #a39c88; font-weight: 700; }
+.preview-letter.good { color: #0f766e; }
+.preview-letter.bad { color: #c84b31; }
+#weld-btn, #next-btn, #start-btn, #again-btn {
+  font-family: inherit; font-size: 20px; font-weight: 900; letter-spacing: 1px;
+  color: #fffdf6; background: #c84b31; border: 3px solid #18181b; border-bottom-width: 6px;
+  border-radius: 10px; padding: 12px 22px; cursor: pointer;
+}
+#weld-btn:disabled { background: #c9c2ae; cursor: not-allowed; }
+#weld-btn:active, #next-btn:active { transform: translateY(3px); border-bottom-width: 3px; }
+#attempt-dots { font-size: 18px; letter-spacing: 4px; }
+.dot.on { color: #c84b31; }
+.dot.off { color: #d8d0bf; }
+#feedback { border-radius: 10px; padding: 12px 18px; min-height: 86px; background: #efe9da; }
+#feedback[data-kind="solve"] { background: #0f766e; color: #fffdf6; }
+#feedback[data-kind="weld"], #feedback[data-kind="pair"] { background: #fbe3dc; border: 2px solid #c84b31; }
+#feedback[data-kind="fail"] { background: #18181b; color: #fffdf6; }
+#feedback[data-kind="hint"] { background: #fdf3d7; border: 2px solid #f59e0b; }
+.fb-title { font-size: 22px; font-weight: 900; font-family: Georgia, serif; }
+.fb-line { margin: 4px 0 0; font-size: 16px; }
+.fb-idle { margin: 0; font-size: 16px; color: #6b6b66; }
+#next-btn { align-self: center; background: #0f766e; }
+#rail { width: 320px; border-left: 3px solid #18181b; padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.rail-box h2 { font-size: 13px; letter-spacing: 2px; margin: 0 0 8px; }
+.rail-box ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.45; }
+.rail-note { font-size: 13px; color: #6b6b66; line-height: 1.4; }
+.keys { font-size: 14px; line-height: 2; margin: 0; }
+.keys .keycap { font-size: 12px; min-width: 20px; }
+#solved-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+#solved-list li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #d8d0bf; }
+.solved-word { font-family: Georgia, serif; font-weight: 900; }
+.solved-points { color: #0f766e; font-weight: 800; }
+.solved-empty { color: #a39c88; }
+#howto-modal, #end-screen {
+  position: fixed; inset: 0; background: #18181bcc;
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#howto-modal[hidden], #end-screen[hidden] { display: none; }
+.modal-card, .end-card {
+  width: 760px; background: #f6f1e7; border: 3px solid #18181b; border-radius: 14px;
+  padding: 28px 36px; box-shadow: 8px 8px 0 #18181b;
+}
+.modal-card h1 { font-family: Georgia, serif; font-size: 44px; margin: 0; }
+.tagline { font-size: 19px; color: #c84b31; font-weight: 700; margin: 6px 0 16px; }
+.steps { font-size: 17px; line-height: 1.6; margin: 0 0 14px; padding-left: 24px; }
+.modal-meta { font-size: 14px; color: #6b6b66; }
+#start-btn { display: block; margin: 18px auto 0; }
+.ghost { display: block; margin: 10px auto 0; background: none; border: none; font: inherit; color: #6b6b66; cursor: pointer; text-decoration: underline; }
+.end-label { font-size: 13px; letter-spacing: 3px; color: #c84b31; font-weight: 800; }
+#end-score { font-family: Georgia, serif; font-size: 84px; font-weight: 900; line-height: 1; }
+#end-rank { font-size: 30px; font-weight: 900; color: #0f766e; letter-spacing: 1px; }
+#end-stats { font-size: 16px; margin: 8px 0 14px; color: #6b6b66; font-weight: 700; }
+.end-card table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 16px; }
+.end-card th { text-align: left; font-size: 12px; letter-spacing: 2px; color: #6b6b66; border-bottom: 2px solid #18181b; padding: 4px 0; }
+.end-card td { padding: 5px 0; border-bottom: 1px dashed #d8d0bf; }
+.end-card td:first-child { font-family: Georgia, serif; font-weight: 900; }
+#again-btn { display: block; margin: 0 auto; background: #0f766e; }
